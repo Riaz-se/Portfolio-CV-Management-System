@@ -1,0 +1,32 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">About Me</h1>
+  {% if site_profile %}
+  <div class="row g-4">
+    <div class="col-md-4 text-center">
+      {% if site_profile.photo %}
+        <img src="{{ site_profile.photo.url }}" alt="{{ site_profile.name }}" class="profile-photo shadow">
+      {% else %}
+        <div class="profile-photo placeholder shadow">{{ site_profile.name|slice:":1" }}</div>
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <h2 class="h3">{{ site_profile.name }}</h2>
+      <p class="text-primary fs-5">{{ site_profile.designation }}</p>
+      <p>{{ site_profile.bio|linebreaksbr }}</p>
+      <ul class="list-unstyled mt-4">
+        <li class="mb-1"><strong>Email:</strong> <a href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></li>
+        <li><strong>Phone:</strong> {{ site_profile.phone }}</li>
+      </ul>
+      <a href="{% url 'cv' %}" class="btn btn-primary">View my CV</a>
+    </div>
+  </div>
+  {% else %}
+    {% include "Portfolio/_empty.html" with message="Profile details have not been added yet." %}
+  {% endif %}
+</div>
+{% endblock %}

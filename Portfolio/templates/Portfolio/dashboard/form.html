@@ -1,0 +1,22 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Admin Dashboard</h1>
+  {% include "Portfolio/dashboard/_subnav.html" %}
+
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-4">{{ title }}</h2>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include "Portfolio/_form_fields.html" %}
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{{ cancel_url }}" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

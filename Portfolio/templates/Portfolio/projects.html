@@ -1,0 +1,16 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Projects</h1>
+  <div class="row g-4">
+    {% for project in projects %}
+      <div class="col-md-6 col-lg-4">{% include "Portfolio/_project_card.html" with project=project full=True %}</div>
+    {% empty %}
+      <div class="col-12">{% include "Portfolio/_empty.html" with message="No projects have been added yet." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

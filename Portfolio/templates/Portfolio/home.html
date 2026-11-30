@@ -1,0 +1,63 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Home{% if site_profile %} - {{ site_profile.name }}{% endif %}{% endblock %}
+
+{% block content %}
+{% if site_profile %}
+<section class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-7">
+        <p class="text-uppercase text-muted mb-1">Hello, I'm</p>
+        <h1 class="display-4 fw-bold">{{ site_profile.name }}</h1>
+        <h2 class="h4 text-primary">{{ site_profile.designation }}</h2>
+        <p class="lead mt-3">{{ site_profile.bio|truncatewords:40 }}</p>
+        <a href="{% url 'projects' %}" class="btn btn-primary me-2">View Projects</a>
+        <a href="{% url 'cv' %}" class="btn btn-outline-secondary">View CV</a>
+      </div>
+      <div class="col-md-5 text-center">
+        {% if site_profile.photo %}
+          <img src="{{ site_profile.photo.url }}" alt="{{ site_profile.name }}" class="profile-photo shadow">
+        {% else %}
+          <div class="profile-photo placeholder shadow">{{ site_profile.name|slice:":1" }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if skills %}
+<section class="container py-4">
+  <h3 class="mb-3">Top Skills</h3>
+  {% for skill in skills %}
+    <span class="badge rounded-pill text-bg-dark fs-6 me-2 mb-2">{{ skill.skill_name }}</span>
+  {% endfor %}
+  <div class="mt-2"><a href="{% url 'skills' %}">See all skills &rarr;</a></div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="container py-4">
+  <h3 class="mb-3">Latest Projects</h3>
+  <div class="row g-4">
+    {% for project in projects %}
+      <div class="col-md-4">{% include "Portfolio/_project_card.html" with project=project %}</div>
+    {% endfor %}
+  </div>
+  <div class="mt-3"><a href="{% url 'projects' %}">See all projects &rarr;</a></div>
+</section>
+{% endif %}
+
+{% else %}
+<div class="container py-5 text-center">
+  <h1 class="display-5">Portfolio not set up yet</h1>
+  {% if user.is_staff %}
+    <p class="lead">Start by adding your profile details.</p>
+    <a href="{% url 'dashboard_profile' %}" class="btn btn-primary">Create Profile</a>
+  {% else %}
+    <p class="lead">The site owner has not added any details yet. Please check back soon.</p>
+    <a href="{% url 'login' %}" class="btn btn-outline-primary">Admin Login</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

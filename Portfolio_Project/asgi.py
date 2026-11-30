@@ -1,0 +1,8 @@
+"""ASGI config for Portfolio_Project."""
+import os
+
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Portfolio_Project.settings")
+
+application = get_asgi_application()

@@ -1,0 +1,91 @@
+body {
+  background: #f8f9fa;
+}
+
+.hero {
+  background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+}
+
+.profile-photo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-photo.placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 5rem;
+  font-weight: 700;
+}
+
+.project-card img {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Experience timeline */
+.timeline {
+  border-left: 3px solid #0d6efd;
+  padding-left: 1.25rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.25rem - 7.5px);
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0d6efd;
+}
+
+/* CV sheet */
+.cv-sheet {
+  background: #fff;
+  max-width: 850px;
+  margin: 1.5rem auto;
+  padding: 2.5rem;
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.cv-section-title {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #212529;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.cv-skills {
+  columns: 2;
+  padding-left: 1.2rem;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .cv-sheet {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+}

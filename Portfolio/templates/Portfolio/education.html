@@ -1,0 +1,24 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Education{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Education</h1>
+  <div class="row g-4">
+    {% for edu in educations %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ edu.degree }}</h5>
+            <p class="text-primary mb-1">{{ edu.institute_name }}</p>
+            <p class="mb-0 text-muted">Passing year: {{ edu.passing_year }} &middot; Result: {{ edu.result }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">{% include "Portfolio/_empty.html" with message="No education details have been added yet." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

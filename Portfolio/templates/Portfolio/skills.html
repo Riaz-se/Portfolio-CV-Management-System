@@ -1,0 +1,24 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Skills</h1>
+  <div class="row g-4">
+    {% for skill in skills %}
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between mb-1">
+          <strong>{{ skill.skill_name }}</strong>
+          <span class="text-muted">{{ skill.get_proficiency_level_display }}</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="{{ skill.skill_name }}" aria-valuenow="{{ skill.percent }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: {{ skill.percent }}%"></div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">{% include "Portfolio/_empty.html" with message="No skills have been added yet." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

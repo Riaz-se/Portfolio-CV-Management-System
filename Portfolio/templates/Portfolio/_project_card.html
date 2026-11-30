@@ -1,0 +1,19 @@
+<div class="card h-100 shadow-sm project-card">
+  {% if project.image %}
+    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+  {% endif %}
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ project.title }}</h5>
+    <p class="card-text">
+      {% if full %}{{ project.description|linebreaksbr }}{% else %}{{ project.description|truncatewords:30 }}{% endif %}
+    </p>
+    <div class="mb-3">
+      {% for tech in project.technologies %}
+        <span class="badge text-bg-primary me-1 mb-1">{{ tech }}</span>
+      {% endfor %}
+    </div>
+    {% if project.project_link %}
+      <a href="{{ project.project_link }}" class="btn btn-outline-primary btn-sm mt-auto align-self-start" target="_blank" rel="noopener noreferrer">View Project</a>
+    {% endif %}
+  </div>
+</div>

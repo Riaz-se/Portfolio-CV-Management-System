@@ -1,0 +1,39 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Manage {{ config.plural }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Admin Dashboard</h1>
+  {% include "Portfolio/dashboard/_subnav.html" %}
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">{{ config.plural }}</h2>
+    <a href="{% url 'dashboard_add' section %}" class="btn btn-primary btn-sm">Add {{ config.label }}</a>
+  </div>
+
+  {% if items %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+      <thead class="table-light">
+        <tr><th>Name</th><th>Details</th><th class="text-end">Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item }}</td>
+          <td class="text-muted">{{ item.summary }}</td>
+          <td class="text-end">
+            <a href="{% url 'dashboard_edit' section item.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+            <a href="{% url 'dashboard_delete' section item.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {% include "Portfolio/_empty.html" with message="Nothing here yet. Use the button above to add the first entry." %}
+  {% endif %}
+</div>
+{% endblock %}

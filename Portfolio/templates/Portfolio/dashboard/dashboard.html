@@ -1,0 +1,46 @@
+{% extends "Portfolio/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="mb-4">Admin Dashboard</h1>
+  {% include "Portfolio/dashboard/_subnav.html" %}
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Profile</h5>
+          {% if profile %}
+            <p class="mb-1">{{ profile.name }}</p>
+            <p class="text-muted">{{ profile.designation }}</p>
+            <a href="{% url 'dashboard_profile' %}" class="btn btn-primary btn-sm">Edit profile</a>
+          {% else %}
+            <p class="text-muted">No profile has been created yet.</p>
+            <a href="{% url 'dashboard_profile' %}" class="btn btn-primary btn-sm">Create profile</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% for key, label, total in counts %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ label }}</h5>
+          <p class="display-6 mb-3">{{ total }}</p>
+          <a href="{% url 'dashboard_list' key %}" class="btn btn-outline-primary btn-sm">Manage</a>
+          <a href="{% url 'dashboard_add' key %}" class="btn btn-primary btn-sm">Add new</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    <a href="{% url 'cv' %}" class="btn btn-dark">Preview CV</a>
+    <a href="{% url 'home' %}" class="btn btn-outline-dark">View site</a>
+  </div>
+</div>
+{% endblock %}
